@@ -1,18 +1,29 @@
 {
   "heading": "Research",
-  "intro": "",
   "cards": [
     {
-      "title": "ML for Economics and Finance",
-      "body": "Using machine learning to model socio-economic indicators, economic disparities, and causal structure in high-stakes domains."
+      "id": "economic-reasoning",
+      "topic": "llm",
+      "label": "Reasoning",
+      "title": "LLM reasoning in economics",
+      "filter": "LLM reasoning",
+      "question": "Can language models tell when economic evidence applies in a new context? How do ideological biases shape their judgments?"
     },
     {
-      "title": "Computational Social Science",
-      "body": "Studying social and institutional systems with data-driven methods that support interpretable empirical reasoning."
+      "id": "agents-markets",
+      "topic": "agents",
+      "label": "Interaction",
+      "title": "AI agents & markets",
+      "filter": "AI agents",
+      "question": "When AI agents negotiate on our behalf, do they make new trades possible? Who benefits from those trades?"
     },
     {
-      "title": "Satellite Imagery and Remote Sensing",
-      "body": "Combining geospatial analysis, satellite imagery, and AI to estimate development and economic conditions where surveys are scarce."
+      "id": "satellite-society",
+      "topic": "geo",
+      "label": "Measurement",
+      "title": "Satellite imagery & society",
+      "filter": "Satellite & society",
+      "question": "What can satellite images tell us about crops and local economies in places where reliable statistics are scarce?"
     }
   ]
 }

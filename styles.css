@@ -1370,33 +1370,6 @@ a:focus-visible {
   border-color: currentColor;
 }
 
-.home-news {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 13px;
-  padding: 17px 20px;
-  border: 1px solid #cfdaf1;
-  border-radius: 14px;
-  background: linear-gradient(105deg, #edf3ff, #f6f4ff);
-}
-
-.home-news p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.home-news strong {
-  color: var(--ink);
-}
-
-.home-news a {
-  color: var(--blue-dark);
-  font-size: 11px;
-  font-weight: 850;
-}
-
 .home-section {
   padding-block: 84px;
 }
@@ -1966,14 +1939,6 @@ a:focus-visible {
 
   .home-button {
     flex: 1 1 100%;
-  }
-
-  .home-news {
-    grid-template-columns: auto 1fr;
-  }
-
-  .home-news a {
-    display: none;
   }
 
   .home-section {

@@ -1,14 +1,13 @@
 import { publications } from "./research";
 
 export const personalUrl = "https://donggyu-lee1.github.io/";
-export const researchUrl = `${personalUrl}research/`;
 const labUrl = "https://econai.kaist.ac.kr/";
 const personId = `${personalUrl}#person`;
 
 export const profileDescription =
   "Donggyu Lee (이동규) is a Ph.D. student at KAIST Graduate School of Data Science " +
-  "and a member of econai@kaist. His research connects language-model reasoning, " +
-  "economics, satellite imagery, and computational social science.";
+  "and a member of econai@kaist. He studies economic reasoning in language models, " +
+  "AI agents in markets, and satellite-based measurement of economic activity.";
 
 function identityEntities(): Record<string, unknown>[] {
   return [
@@ -34,6 +33,7 @@ function identityEntities(): Record<string, unknown>[] {
       knowsAbout: [
         "Large language models",
         "Economic causal reasoning",
+        "AI agents and markets",
         "Satellite imagery",
         "Computational social science"
       ]
@@ -62,6 +62,29 @@ function identityEntities(): Record<string, unknown>[] {
 }
 
 export function getProfileGraph(): Record<string, unknown> {
+  const articles = publications.map((paper) => {
+    const url = paper.href;
+    return {
+      "@type": "ScholarlyArticle",
+      "@id": `${url}#article`,
+      name: paper.title,
+      headline: paper.title,
+      url,
+      description: paper.summary,
+      inLanguage: "en",
+      author: paper.authors.split(", ").map((name) =>
+        name === "Donggyu Lee"
+          ? { "@id": personId }
+          : { "@type": "Person", name }
+      ),
+      ...(paper.status === "Preprint" ? { creativeWorkStatus: "Preprint" } : {
+        publication: { "@type": "PublicationEvent", name: paper.venue }
+      }),
+      ...(paper.projectUrl && { mainEntityOfPage: paper.projectUrl }),
+      ...(paper.preprintUrl && { workExample: { "@type": "ScholarlyArticle", url: paper.preprintUrl } })
+    };
+  });
+
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -73,77 +96,19 @@ export function getProfileGraph(): Record<string, unknown> {
         name: "Donggyu Lee (이동규) | AI, Economics & Society · KAIST",
         description: profileDescription,
         inLanguage: "en",
-        mainEntity: { "@id": personId }
-      }
-    ]
-  };
-}
-
-export function getResearchGraph(): Record<string, unknown> {
-  const articles = publications.map((paper) => {
-    const workshopVersion = paper.id === "02";
-    const url = paper.projectUrl ?? paper.href;
-    const id = `${url}${workshopVersion ? "#workshop-article" : "#article"}`;
-    return {
-      "@type": "ScholarlyArticle",
-      "@id": id,
-      name: paper.title,
-      headline: paper.title,
-      url,
-      description: paper.summary,
-      inLanguage: "en",
-      author: paper.authors.split(", ").map((name) =>
-        name === "Donggyu Lee"
-          ? { "@id": personId }
-          : { "@type": "Person", name }
-      ),
-      // The homepage's workshop title is a different version from the public
-      // arXiv manuscript; do not merge their distinct titles with sameAs.
-      ...(workshopVersion
-        ? {
-            version: "NeurIPS 2026 EconML Workshop listing",
-            publication: { "@type": "PublicationEvent", name: paper.venue },
-            isBasedOn: { "@type": "ScholarlyArticle", url: paper.href }
-          }
-        : { sameAs: paper.href })
-    };
-  });
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      ...identityEntities(),
-      {
-        "@type": "CollectionPage",
-        "@id": `${researchUrl}#webpage`,
-        url: researchUrl,
-        name: "Research by Donggyu Lee (이동규)",
-        description:
-          "Research by Donggyu Lee at KAIST: language-model reasoning in economics, " +
-          "EconCausal, ideological bias, satellite imagery, and socioeconomic measurement.",
-        inLanguage: "en",
-        about: { "@id": personId },
-        mainEntity: { "@id": `${researchUrl}#papers` },
-        breadcrumb: { "@id": `${researchUrl}#breadcrumb` }
+        mainEntity: { "@id": personId },
+        mentions: { "@id": `${personalUrl}#work` }
       },
       ...articles,
       {
         "@type": "ItemList",
-        "@id": `${researchUrl}#papers`,
+        "@id": `${personalUrl}#work`,
         name: "Selected research by Donggyu Lee",
         itemListElement: articles.map((article, index) => ({
           "@type": "ListItem",
           position: index + 1,
           item: { "@id": article["@id"] }
         }))
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${researchUrl}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Donggyu Lee", item: personalUrl },
-          { "@type": "ListItem", position: 2, name: "Research", item: researchUrl }
-        ]
       }
     ]
   };

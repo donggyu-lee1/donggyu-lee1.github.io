@@ -1,45 +1,77 @@
 {
   "items": [
     {
-      "status": "Working Paper",
-      "sortOrder": 1,
-      "title": "EconCausal: A Context-Aware Economic Reasoning Benchmark for Large Language Models",
-      "authors": "Donggyu Lee, Hyeok Yun, Meeyoung Cha, Sungwon Park, Sangyoon Park, Jihee Kim",
-      "venue": "Submitted to EMNLP 2026",
-      "year": "2026",
-      "topic": "llm",
-      "url": "https://arxiv.org/abs/2510.07231"
-    },
-    {
-      "status": "Accepted",
-      "sortOrder": 2,
       "title": "Ideological Bias in LLMs’ Economic Causal Reasoning",
       "authors": "Donggyu Lee, Hyeok Yun, Jungwon Kim, Junsik Min, Sungwon Park, Sangyoon Park, Jihee Kim",
       "venue": "COLM 2026",
-      "year": "2026",
       "topic": "llm",
+      "summary": "Do language models judge economic evidence differently when it favors government intervention or market solutions?",
+      "projectUrl": "https://econai.kaist.ac.kr/ideological-bias-in-llms/",
       "url": "https://arxiv.org/abs/2604.21334",
-      "projectUrl": "https://econai.kaist.ac.kr/ideological-bias-in-llms/"
+      "sortOrder": 1,
+      "year": "2026",
+      "status": "Published"
     },
     {
-      "status": "Published",
+      "title": "EconCausal: A Context-Aware Economic Reasoning Benchmark for Large Language Models",
+      "authors": "Donggyu Lee, Hyeok Yun, Meeyoung Cha, Sungwon Park, Sangyoon Park, Jihee Kim",
+      "venue": "NeurIPS 2026 EconML Workshop",
+      "topic": "llm",
+      "summary": "Tests whether models revise a causal judgment when economic conditions change, using evidence from 2,595 studies.",
+      "projectUrl": "https://econai.kaist.ac.kr/econcausal/",
+      "codeUrl": "https://github.com/econaikaist/econcausal-benchmark",
+      "dataUrl": "https://huggingface.co/datasets/qwqw3535/econcausal-benchmark",
+      "url": "https://arxiv.org/abs/2510.07231",
+      "sortOrder": 2,
+      "year": "2026",
+      "status": "Workshop"
+    },
+    {
+      "title": "Isolating a Language Model’s Judgment with a Label-Free Subspace",
+      "authors": "Chaemin Jang, Donggyu Lee, Jeesoo Kim, Dongman Lee, Jihee Kim",
+      "venue": "arXiv preprint · 2026",
+      "topic": "llm",
+      "summary": "Separates a model’s internal judgment from the way it expresses that judgment under different instructions.",
+      "url": "https://arxiv.org/abs/2610.21256",
       "sortOrder": 3,
+      "year": "2026",
+      "status": "Preprint"
+    },
+    {
+      "title": "From Simulated Citizens to Simulated Deliberation: Challenges in Representation and Interaction",
+      "authors": "Chaemin Jang, Junsik Min, Jaewoo Choi, Donggyu Lee, Haiin Lee, Junyoung Park, Namhee Kim, Hyunwoo Kim, Jungwon Kim, Juho Kim, Nuri Kim, Jihee Kim",
+      "venue": "NeurIPS 2026 · SocialAgent & UserSim Workshops",
+      "topic": "agents",
+      "summary": "Can simulated citizens represent public opinion, and do they change their minds in response to one another?",
+      "highlight": "UserSim Spotlight",
+      "anchor": "simulated-deliberation",
+      "preprintUrl": "https://arxiv.org/abs/2609.07573",
+      "url": "https://openreview.net/forum?id=PjrUQuraRa",
+      "sortOrder": 4,
+      "year": "2026",
+      "status": "Workshop"
+    },
+    {
       "title": "Tracking Economic Disparities in North Korea: Satellite Imagery Analysis Using AI with Policy Insights",
       "authors": "Sumin Lee, Hyoshin Kim, Donghyun Ahn, Donggyu Lee, Jungwon Kim, Hyeok Yun, Chaemin Jang, Dongman Lee, Meeyoung Cha, Jihee Kim",
       "venue": "ACM GOODIT 2025",
-      "year": "2025",
       "topic": "geo",
-      "url": "https://dl.acm.org/doi/10.1145/3748699.3749786"
+      "summary": "Uses satellite imagery and AI to study regional economic disparities in North Korea.",
+      "url": "https://dl.acm.org/doi/10.1145/3748699.3749786",
+      "sortOrder": 5,
+      "year": "2025",
+      "status": "Published"
     },
     {
-      "status": "Published",
-      "sortOrder": 4,
       "title": "LLM-Driven Socio-Economic Estimation for Visegrád Countries",
       "authors": "Donghyun Ahn, Sumin Lee, Donggyu Lee, Jungwon Kim, Sungwon Han, Seungeon Lee, Younhyung Chae, Jihee Kim, Meeyoung Cha",
       "venue": "ACM GOODIT 2025",
-      "year": "2025",
       "topic": "geo",
-      "url": "https://dl.acm.org/doi/10.1145/3748699.3749803"
+      "summary": "Explores language models for estimating socioeconomic conditions in the Visegrád countries.",
+      "url": "https://dl.acm.org/doi/10.1145/3748699.3749803",
+      "sortOrder": 6,
+      "year": "2025",
+      "status": "Published"
     }
   ]
 }

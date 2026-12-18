@@ -8,10 +8,10 @@ interface Props {
 const { paper } = Astro.props;
 ---
 
-<article class="paper-row" data-paper-topic={paper.topic}>
+<article id={paper.anchor} class="paper-row" data-paper-topic={paper.topic}>
   <span class="paper-number">{paper.id}</span>
   <div class="paper-copy">
-    <p class="venue">{paper.venue}</p>
+    <p class="venue">{paper.venue} {paper.highlight && <span class="paper-highlight">{paper.highlight}</span>}</p>
     <h3><a href={paper.href} target="_blank" rel="noopener" data-cursor="Read paper">{paper.title}</a></h3>
     <p class="paper-summary">{paper.summary}</p>
     <p class="authors">{paper.authors.split(", ").map((author, index) => (
@@ -19,9 +19,12 @@ const { paper } = Astro.props;
     ))}</p>
   </div>
   <div class="paper-actions">
-    <a class="paper-action" href={paper.href} target="_blank" rel="noopener" data-cursor="Paper">Paper ↗</a>
+    <a class="paper-action" href={paper.href} target="_blank" rel="noopener" data-cursor="Paper">{paper.preprintUrl ? "Workshop paper" : "Paper"} ↗</a>
     {paper.projectUrl && (
       <a class="paper-action project-action" href={paper.projectUrl} target="_blank" rel="noopener" data-cursor="Project">Explore project ↗</a>
     )}
+    {paper.preprintUrl && <a class="paper-action" href={paper.preprintUrl} target="_blank" rel="noopener">arXiv version ↗</a>}
+    {paper.codeUrl && <a class="paper-action" href={paper.codeUrl} target="_blank" rel="noopener">Code ↗</a>}
+    {paper.dataUrl && <a class="paper-action" href={paper.dataUrl} target="_blank" rel="noopener">Dataset ↗</a>}
   </div>
 </article>
